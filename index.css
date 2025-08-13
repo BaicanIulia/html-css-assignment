@@ -1,6 +1,6 @@
 body {
   margin: 0;
-	  overflow-x: hidden;
+  overflow-x: hidden;
 }
 
 .header {
@@ -21,8 +21,8 @@ body {
   left: 50%;
   transform: translateX(-50%);
   bottom: -80px;
-  width: 100%; 
-  height: 80px; 
+  width: 100%;
+  height: 80px;
   background: #2196f3;
   border-bottom-left-radius: 1600px 150px;
   border-bottom-right-radius: 1300px 80px;
@@ -39,8 +39,9 @@ body {
 }
 
 .header__nav {
-  display: flex;
+  display: none;
   gap: 32px;
+  flex-wrap: wrap;
 
   a {
     text-decoration: none;
@@ -68,15 +69,46 @@ body {
   cursor: pointer;
 }
 
+.header__menu-icon {
+  display: block;
+  font-size: 32px;
+  color: #fff;
+  cursor: pointer;
+  margin-left: 16px;
+  user-select: none;
+}
+
+.header__dropdown {
+  display: none;
+  flex-direction: row;
+  gap: 16px;
+  background: #2196f3;
+  position: absolute;
+  top: 60px;
+  left: 20px;
+  right: 0;
+  z-index: 40;
+  border-radius: 8px;
+  padding: 16px 0;
+
+  a.selected {
+    color: #fff;
+  }
+}
+
+.header__menu-toggle:checked + .header__menu-icon + .header__dropdown {
+  display: flex;
+}
+
 .cards {
   display: flex;
   gap: 16px;
-  justify-content: center;
-  align-items: flex-end;
+  flex-direction: column;
+  align-items: center;
   position: absolute;
   left: 0;
   right: 0;
-  top: 64px; 
+  top: 112px;
   z-index: 20;
   margin: 0 auto;
 }
@@ -96,12 +128,26 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 0;
 
   h1 {
     font-size: 60px;
-    margin-bottom: 0;
-    margin-top: 0;
+    margin: 0;
   }
+
+  h4,
+  h5,
+  p {
+    margin: 8px;
+  }
+
+  p:last-of-type {
+    color: #d1cfcfff;
+  }
+}
+
+.cards__title-price-old {
+  text-decoration: line-through;
 }
 
 .cards__list {
@@ -146,4 +192,28 @@ body {
   margin-top: 10px;
   border: none;
   color: #fff;
+}
+
+@media (min-width: 600px) {
+  .header__content {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cards {
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .header__menu-icon,
+  .header__dropdown,
+  .header__menu-toggle {
+    display: none !important;
+  }
+
+  .header__nav {
+    display: flex;
+  }
 }
