@@ -1,0 +1,149 @@
+body {
+  margin: 0;
+	  overflow-x: hidden;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background-color: #2196f3;
+  padding: 16px;
+  position: relative;
+  z-index: 10;
+  min-height: 100px;
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -80px;
+  width: 100%; 
+  height: 80px; 
+  background: #2196f3;
+  border-bottom-left-radius: 1600px 150px;
+  border-bottom-right-radius: 1300px 80px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.header__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.header__nav {
+  display: flex;
+  gap: 32px;
+
+  a {
+    text-decoration: none;
+    color: #d3d2d2ff;
+    font-weight: 500;
+  }
+
+  a.selected {
+    color: #fff;
+  }
+}
+
+.header__logo {
+  color: #fff;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.header__button {
+  background-color: #fff;
+  color: #007bff;
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+
+.cards {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: flex-end;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 64px; 
+  z-index: 20;
+  margin: 0 auto;
+}
+
+.cards__item {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 24px;
+  background-color: #fffefeff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cards__title {
+  font-weight: bold;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  h1 {
+    font-size: 60px;
+    margin-bottom: 0;
+    margin-top: 0;
+  }
+}
+
+.cards__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cards__list-item {
+  font-weight: bold;
+}
+
+.cards__list-item--disabled {
+  color: #d1cfcfff;
+}
+
+.cards__list-item--old {
+  text-decoration: line-through;
+  margin-right: 8px;
+}
+
+.cards__list-item--current {
+  color: #ff0062;
+  font-weight: bold;
+}
+
+.cards__button {
+  border: 1px solid #007bff;
+  color: #007bff;
+  background-color: transparent;
+  padding: 8px 16px;
+  border-radius: 4px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.cards__button--secondary {
+  background-color: #ff0062;
+  padding: 8px 16px;
+  border-radius: 4px;
+  width: 100%;
+  margin-top: 10px;
+  border: none;
+  color: #fff;
+}
